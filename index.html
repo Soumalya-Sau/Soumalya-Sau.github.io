@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumalya Sau - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+            transform: scale(1.05);
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        section {
+            scroll-margin-top: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .icon-link svg {
+            transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+        }
+        .icon-link:hover svg {
+            transform: scale(1.2);
+            color: #2563eb; /* blue-600 */
+        }
+        .project-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0; /* slate-200 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
+        }
+        .skill-group {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill-group:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        #currently-learning .p-6 {
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        #currently-learning .p-6:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700">
+
+    <div class="flex flex-col md:flex-row">
+        <!-- Left Sidebar -->
+        <aside class="md:w-1/4 lg:w-1/5 md:h-screen md:sticky md:top-0 bg-white border-r border-slate-200 p-8 pb-16 md:flex md:flex-col">
+            <div class="flex-grow">
+                <div class="text-center">
+                    <img src="./profile-pic.jpg" alt="Soumalya Sau" class="rounded-full w-32 h-32 mb-4 mx-auto border-4 border-slate-200 object-cover">
+                    <h1 class="text-2xl font-bold text-slate-900">Soumalya Sau</h1>
+                    <p class="text-blue-600 font-medium mt-1">Generative AI & ML Enthusiast</p>
+                    <div class="flex items-center justify-center mt-2 bg-blue-50 rounded-full py-1 px-3 border border-blue-200">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1c/IIT_Kharagpur_Logo.svg" alt="IIT Kharagpur Logo" class="w-6 h-6 mr-2">
+                        <span class="text-blue-800 font-medium">IIT Kharagpur</span>
+                    </div>
+                </div>
+
+                <nav class="mt-12 text-center md:text-left">
+                    <ul class="space-y-4" id="nav-menu">
+                        <li><a href="#about" class="nav-link font-medium text-slate-500 hover:text-blue-600">About</a></li>
+                        <li><a href="#experience" class="nav-link font-medium text-slate-500 hover:text-blue-600">Experience</a></li>
+                        <li><a href="#projects" class="nav-link font-medium text-slate-500 hover:text-blue-600">Projects</a></li>
+                        <li><a href="#skills" class="nav-link font-medium text-slate-500 hover:text-blue-600">Skills</a></li>
+                        <li><a href="#certifications" class="nav-link font-medium text-slate-500 hover:text-blue-600">Certifications</a></li>
+                        <li><a href="#currently-learning" class="nav-link font-medium text-slate-500 hover:text-blue-600">Currently Learning</a></li>
+                        <li><a href="#contact" class="nav-link font-medium text-slate-500 hover:text-blue-600">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="./Soumalya_CV_Latest.pdf" download="Soumalya_CV_Latest.pdf" class="inline-block w-full bg-blue-50 border border-blue-200 text-blue-600 font-semibold px-4 py-2 rounded-lg hover:bg-blue-100 transition-colors duration-300">
+                    Download Resume
+                </a>
+            </div>
+
+            <div class="mt-8 text-center">
+                <div class="flex justify-center space-x-4">
+                    <a href="mailto:soumalya07mea@gmail.com" class="icon-link text-slate-500" title="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/soumalyasau/" target="_blank" rel="noopener noreferrer" class="icon-link text-slate-500" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://github.com/Soumalya-Sau" target="_blank" rel="noopener noreferrer" class="icon-link text-slate-500" title="GitHub">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Content -->
+        <main class="w-full md:w-3/4 lg:w-4/5 p-8 md:p-12 lg:p-16">
+            <div class="max-w-4xl mx-auto">
+                <section id="about" class="mb-24">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6">About</h2>
+                    <div class="space-y-4 text-lg text-slate-600">
+                        <p>I am a passionate and driven M.Tech student at IIT Kharagpur, specializing in Agricultural Systems and Management. With a strong foundation in Agricultural Engineering and a burgeoning expertise in AI and Machine Learning, I am dedicated to leveraging technology to solve complex challenges in agriculture.</p>
+                        <p>My experience spans from developing AI-driven chatbot systems to analyzing crop production data and building deep learning models. I am a collaborative team player with a keen eye for detail and a commitment to continuous learning and innovation.</p>
+                    </div>
+                </section>
+
+                <section id="experience" class="mb-24">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8">Experience</h2>
+                    <div class="border-l-2 border-blue-200 pl-8 space-y-12">
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-1 h-4 w-4 rounded-full bg-blue-500 border-4 border-white"></div>
+                            <p class="text-sm font-medium text-blue-600">May 2025 - Jul 2025</p>
+                            <h3 class="text-xl font-semibold text-slate-900 mt-1">Generative AI Intern</h3>
+                            <p class="text-md text-slate-600">Euphoria Infotech India Limited</p>
+                            <ul class="mt-3 list-disc list-inside space-y-2 text-slate-600">
+                                <li>Implemented key components for an AI-based Document Understanding and Multilingual Chatbot System.</li>
+                                <li>Integrated document upload (text/OCR) and extractive-abstractive summarization using LLMs.</li>
+                                <li>Designed the multilingual translation architecture and integrated language detection.</li>
+                                <li>Constructed a user-friendly chatbot interface with chat history and themed bubbles.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="projects" class="mb-24">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8">Projects</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="project-card p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold text-slate-900">Crop Recommendation System</h3>
+                            <p class="mt-2 text-slate-600">Developed a system analyzing soil and climate data to recommend optimal crops using KNN and K-Means clustering.</p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Pandas</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">NumPy</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Scikit-learn</span>
+                            </div>
+                        </div>
+                        <div class="project-card p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold text-slate-900">Agriculture Crop Production Analysis</h3>
+                            <p class="mt-2 text-slate-600">Analyzed crop production trends and built regression models to forecast future yields for better planning.</p>
+                             <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Matplotlib</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Seaborn</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Scikit-learn</span>
+                            </div>
+                        </div>
+                        <div class="project-card p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold text-slate-900">Handwritten Digit Classifier</h3>
+                            <p class="mt-2 text-slate-600">Built and trained a CNN model with TensorFlow for accurate classification of handwritten digits from the MNIST dataset.</p>
+                             <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">CNN</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">TensorFlow</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="skills" class="mb-24">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8">Skills</h2>
+                    <div class="space-y-8">
+                        <div class="skill-group p-6 rounded-lg bg-white border border-slate-200">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-4">Programming & Databases</h3>
+                            <div class="flex flex-wrap gap-3">
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Python</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">SQL</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">MySQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-group p-6 rounded-lg bg-white border border-slate-200">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-4">Data Science & Visualization</h3>
+                            <div class="flex flex-wrap gap-3">
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Pandas</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">NumPy</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Matplotlib</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Seaborn</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">EDA</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Statistics</span>
+                            </div>
+                        </div>
+                        <div class="skill-group p-6 rounded-lg bg-white border border-slate-200">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-4">Machine Learning & Deep Learning</h3>
+                            <div class="flex flex-wrap gap-3">
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Machine Learning</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Deep Learning</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Scikit-learn</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">TensorFlow</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Computer Vision</span>
+                            </div>
+                        </div>
+                        <div class="skill-group p-6 rounded-lg bg-white border border-slate-200">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-4">Generative AI & NLP</h3>
+                            <div class="flex flex-wrap gap-3">
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Generative AI</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">NLP</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">LLMs</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">RAG</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">LangChain</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Hugging Face</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">OCR</span>
+                            </div>
+                        </div>
+                         <div class="skill-group p-6 rounded-lg bg-white border border-slate-200">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-4">Developer Tools & Professional Skills</h3>
+                            <div class="flex flex-wrap gap-3">
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Git & GitHub</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">VS Code</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Jupyter</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Problem Solving</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Teamwork</span>
+                               <span class="bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg">Communication</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="certifications" class="mb-24">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8">Certifications</h2>
+                     <div class="border-l-2 border-blue-200 pl-8 space-y-12">
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-1 h-4 w-4 rounded-full bg-blue-500 border-4 border-white"></div>
+                            <h3 class="text-xl font-semibold text-slate-900 mt-1">Complete Data Analyst Bootcamp</h3>
+                            <p class="text-md text-slate-600">Udemy</p>
+                            <a href="https://www.udemy.com/certificate/UC-4f85f59e-a7f4-41d1-b667-d091ef0abc4b/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 transition-colors duration-200 inline-block mt-2 font-semibold">View Certificate &rarr;</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-1 h-4 w-4 rounded-full bg-blue-500 border-4 border-white"></div>
+                            <h3 class="text-xl font-semibold text-slate-900 mt-1">Complete Data Science, Machine Learning, DL, NLP Bootcamp</h3>
+                            <p class="text-md text-slate-600">Udemy</p>
+                            <a href="https://www.udemy.com/certificate/UC-f4182a92-a498-4c43-b589-8eff130b8e5d/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 transition-colors duration-200 inline-block mt-2 font-semibold">View Certificate &rarr;</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[42px] top-1 h-4 w-4 rounded-full bg-blue-500 border-4 border-white"></div>
+                            <h3 class="text-xl font-semibold text-slate-900 mt-1">Complete Generative AI Course</h3>
+                            <p class="text-md text-slate-600">Udemy</p>
+                            <a href="https://www.udemy.com/certificate/UC-f53ac752-9ec4-47df-88d8-4b2140add828/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 transition-colors duration-200 inline-block mt-2 font-semibold">View Certificate &rarr;</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="currently-learning" class="mb-24">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-8">Currently Learning</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-lg bg-gradient-to-br from-blue-50 to-white border border-blue-100">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-3">Agentic AI & AutoGPT</h3>
+                            <p class="text-slate-600">Exploring autonomous AI agents, multi-agent systems, and task automation frameworks. Learning to build AI agents that can plan, reason, and execute complex tasks independently.</p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">AutoGPT</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">BabyAGI</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">AgentGPT</span>
+                            </div>
+                        </div>
+                        <div class="p-6 rounded-lg bg-gradient-to-br from-blue-50 to-white border border-blue-100">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-3">MLOps & Model Deployment</h3>
+                            <p class="text-slate-600">Learning best practices for deploying ML models to production, monitoring performance, and maintaining model reliability. Exploring tools for continuous integration and deployment of ML systems.</p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Docker</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">FastAPI</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">MLflow</span>
+                            </div>
+                        </div>
+                        <div class="p-6 rounded-lg bg-gradient-to-br from-blue-50 to-white border border-blue-100">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-3">Reinforcement Learning</h3>
+                            <p class="text-slate-600">Studying advanced RL algorithms, multi-agent systems, and their applications in real-world scenarios. Focus on policy optimization and environment modeling.</p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">PPO</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">DQN</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Gymnasium</span>
+                            </div>
+                        </div>
+                        <div class="p-6 rounded-lg bg-gradient-to-br from-blue-50 to-white border border-blue-100">
+                            <h3 class="text-xl font-semibold text-slate-900 mb-3">Time Series Analysis</h3>
+                            <p class="text-slate-600">Diving into advanced time series forecasting methods, anomaly detection, and sequence modeling for agricultural and financial applications.</p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Prophet</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">SARIMA</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">LSTM</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="contact" class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6">Get In Touch</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto">
+                        I'm always open to discussing new projects, creative ideas, or opportunities to be part of an innovative team. Feel free to reach out.
+                    </p>
+                    <a href="mailto:soumalya07mea@gmail.com" class="inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30">
+                        Say Hello
+                    </a>
+                    <div class="mt-8">
+                        <p class="text-slate-500 mb-4">Find me on</p>
+                        <div class="flex justify-center space-x-6">
+                             <a href="https://www.linkedin.com/in/soumalyasau/" target="_blank" rel="noopener noreferrer" class="icon-link text-slate-500" title="LinkedIn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                            <a href="https://github.com/Soumalya-Sau" target="_blank" rel="noopener noreferrer" class="icon-link text-slate-500" title="GitHub">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                
+                <footer class="text-center text-slate-500 mt-24 border-t border-slate-200 pt-8">
+                    <p>&copy; 2024 Soumalya Sau. Coded with passion.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Script to handle active navigation link highlighting on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const navObserverOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+
+        const navObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, navObserverOptions);
+
+        sections.forEach(section => {
+            navObserver.observe(section);
+        });
+
+        // Script for fade-in animations on scroll
+        const animationObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            animationObserver.observe(section);
+        });
+
+    </script>
+</body>
+</html>
